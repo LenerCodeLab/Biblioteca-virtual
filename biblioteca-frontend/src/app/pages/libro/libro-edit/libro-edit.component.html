@@ -1,0 +1,38 @@
+<form [formRoot]="libroForm.$form" (submit)="operate()" class="form">
+  <h2>{{ $id() ? 'Editar libro' : 'Nuevo libro' }}</h2>
+
+  <mat-form-field>
+    <mat-label>Título</mat-label>
+    <input matInput [formField]="libroForm.$form.titulo">
+    <mat-error>{{ libroForm.$form.titulo().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Autor</mat-label>
+    <input matInput [formField]="libroForm.$form.autor">
+    <mat-error>{{ libroForm.$form.autor().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>ISBN</mat-label>
+    <input matInput [formField]="libroForm.$form.isbn">
+    <mat-error>{{ libroForm.$form.isbn().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Categoría</mat-label>
+    <mat-select [formField]="libroForm.$form.idCategoria">
+      @for (categoria of $categorias(); track categoria.idCategoria) {
+        <mat-option [value]="categoria.idCategoria">{{ categoria.nombre }}</mat-option>
+      }
+    </mat-select>
+    <mat-error>{{ libroForm.$form.idCategoria().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <mat-checkbox [formField]="libroForm.$form.disponible">Disponible</mat-checkbox>
+
+  <div class="form-actions">
+    <button mat-flat-button type="submit" [disabled]="libroForm.isInvalid()">Guardar</button>
+    <a mat-button routerLink="/pages/libro">Cancelar</a>
+  </div>
+</form>

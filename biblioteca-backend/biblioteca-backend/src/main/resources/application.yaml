@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: biblioteca-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/biblioteca}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate # las tablas se crean con database/biblioteca.sql
+
+app:
+  front:
+    url: ${FRONT_URL:http://localhost:4200}

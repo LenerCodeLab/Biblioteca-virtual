@@ -1,0 +1,22 @@
+<form [formRoot]="categoriaForm.$form" (submit)="operate()" class="form">
+  <h2>{{ $id() ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+
+  <mat-form-field>
+    <mat-label>Nombre</mat-label>
+    <input matInput [formField]="categoriaForm.$form.nombre">
+    <mat-error>{{ categoriaForm.$form.nombre().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Descripción</mat-label>
+    <input matInput [formField]="categoriaForm.$form.descripcion">
+    <mat-error>{{ categoriaForm.$form.descripcion().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <mat-checkbox [formField]="categoriaForm.$form.estado">Activa</mat-checkbox>
+
+  <div class="form-actions">
+    <button mat-flat-button type="submit" [disabled]="categoriaForm.isInvalid()">Guardar</button>
+    <a mat-button routerLink="/pages/categoria">Cancelar</a>
+  </div>
+</form>

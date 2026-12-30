@@ -1,0 +1,16 @@
+# Back-end
+target/
+
+# Front-end
+node_modules/
+dist/
+.angular/
+
+# Credenciales
+.env
+
+# IDE y sistema operativo
+.idea/
+*.iml
+.vscode/
+.DS_Store

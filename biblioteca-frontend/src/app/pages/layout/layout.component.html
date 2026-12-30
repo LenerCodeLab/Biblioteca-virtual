@@ -1,0 +1,39 @@
+<mat-toolbar>
+  <button mat-icon-button (click)="sidenav.toggle()" aria-label="Abrir o cerrar el menú">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>Biblioteca</span>
+</mat-toolbar>
+
+<mat-sidenav-container>
+  <mat-sidenav #sidenav mode="side" opened>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/pages/libro" routerLinkActive #libro="routerLinkActive" [activated]="libro.isActive">
+        <mat-icon matListItemIcon>menu_book</mat-icon>
+        <span matListItemTitle>Libros</span>
+      </a>
+      <a mat-list-item routerLink="/pages/categoria" routerLinkActive #categoria="routerLinkActive" [activated]="categoria.isActive">
+        <mat-icon matListItemIcon>category</mat-icon>
+        <span matListItemTitle>Categorías</span>
+      </a>
+      <a mat-list-item routerLink="/pages/cliente" routerLinkActive #cliente="routerLinkActive" [activated]="cliente.isActive">
+        <mat-icon matListItemIcon>group</mat-icon>
+        <span matListItemTitle>Clientes</span>
+      </a>
+      <a mat-list-item routerLink="/pages/reserva-registro" routerLinkActive #registro="routerLinkActive" [activated]="registro.isActive">
+        <mat-icon matListItemIcon>bookmark_add</mat-icon>
+        <span matListItemTitle>Registrar reserva</span>
+      </a>
+      <a mat-list-item routerLink="/pages/reserva" routerLinkActive #reserva="routerLinkActive" [activated]="reserva.isActive">
+        <mat-icon matListItemIcon>list_alt</mat-icon>
+        <span matListItemTitle>Reservas</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main>
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

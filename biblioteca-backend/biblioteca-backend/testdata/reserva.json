@@ -1,0 +1,11 @@
+{
+  "idCliente": 2,
+  "detalleReserva": [
+    {
+      "idLibro": 2
+    },
+    {
+      "idLibro": 3
+    }
+  ]
+}

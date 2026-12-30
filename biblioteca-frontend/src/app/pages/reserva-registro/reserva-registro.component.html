@@ -1,0 +1,28 @@
+<h1>Registrar reserva</h1>
+
+<form [formRoot]="reservaForm.$form" (submit)="save()" class="form">
+
+  <mat-form-field>
+    <mat-label>Cliente</mat-label>
+    <mat-select [formField]="reservaForm.$form.idCliente">
+      @for (cliente of $clientes(); track cliente.idCliente) {
+        <mat-option [value]="cliente.idCliente">{{ cliente.nombres }} {{ cliente.apellidos }}</mat-option>
+      }
+    </mat-select>
+    <mat-error>{{ reservaForm.$form.idCliente().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Libros disponibles</mat-label>
+    <mat-select multiple [formField]="reservaForm.$form.idLibros">
+      @for (libro of $libros(); track libro.idLibro) {
+        <mat-option [value]="libro.idLibro">{{ libro.titulo }}</mat-option>
+      }
+    </mat-select>
+    <mat-error>{{ reservaForm.$form.idLibros().errors()[0]?.message }}</mat-error>
+  </mat-form-field>
+
+  <div class="form-actions">
+    <button mat-flat-button type="submit" [disabled]="reservaForm.isInvalid()">Reservar</button>
+  </div>
+</form>
